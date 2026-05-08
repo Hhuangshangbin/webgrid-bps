@@ -35,6 +35,8 @@ export type SessionSnapshot = {
   durationSec: number;
   status: SessionStatus;
 
+  hintEnabled: boolean;
+
   startedAtMs: number | null;
   endedAtMs: number | null;
   endAtMs: number | null;
@@ -51,6 +53,7 @@ export type SessionSnapshot = {
 
 type SessionActions = {
   setGridSize: (size: GridSize) => void;
+  setHintEnabled: (enabled: boolean) => void;
   start: (nowMs: number) => void;
   stop: () => void;
   finish: (nowMs: number) => void;
@@ -66,6 +69,8 @@ const initialSnapshot: SessionSnapshot = {
   gridSize: 12,
   durationSec: defaultDurationSec,
   status: "idle",
+
+  hintEnabled: true,
   startedAtMs: null,
   endedAtMs: null,
   endAtMs: null,
@@ -88,6 +93,8 @@ export const useSessionStore = create<SessionState>()(
     set({ gridSize: size });
   },
 
+  setHintEnabled: (enabled) => set({ hintEnabled: enabled }),
+
   start: (nowMs) => {
     const { gridSize, durationSec } = get();
     const total = gridSize * gridSize;
@@ -108,8 +115,8 @@ export const useSessionStore = create<SessionState>()(
   },
 
   stop: () => {
-    const { gridSize, durationSec, history } = get();
-    set({ ...initialSnapshot, gridSize, durationSec, history });
+    const { gridSize, durationSec, history, hintEnabled } = get();
+    set({ ...initialSnapshot, gridSize, durationSec, history, hintEnabled });
   },
 
   finish: (nowMs) => {
@@ -141,7 +148,7 @@ export const useSessionStore = create<SessionState>()(
     });
   },
 
-  reset: () => set({ ...initialSnapshot, gridSize: get().gridSize, history: get().history }),
+  reset: () => set({ ...initialSnapshot, gridSize: get().gridSize, history: get().history, hintEnabled: get().hintEnabled }),
 
   registerClick: (cellIndex) => {
     const { status, gridSize, targetIndex, nextIndex, correct, wrong } = get();
@@ -171,7 +178,7 @@ export const useSessionStore = create<SessionState>()(
   }),
   {
     name: "webgrid-session-storage",
-    partialize: (state) => ({ history: state.history }),
+    partialize: (state) => ({ history: state.history, hintEnabled: state.hintEnabled }),
   }
 )
 );

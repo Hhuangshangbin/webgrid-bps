@@ -21,6 +21,7 @@ export default function Home() {
   const gridSize = useSessionStore((s) => s.gridSize);
   const durationSec = useSessionStore((s) => s.durationSec);
   const status = useSessionStore((s) => s.status);
+  const hintEnabled = useSessionStore((s) => s.hintEnabled);
   const endAtMs = useSessionStore((s) => s.endAtMs);
   const startedAtMs = useSessionStore((s) => s.startedAtMs);
   const correct = useSessionStore((s) => s.correct);
@@ -29,6 +30,7 @@ export default function Home() {
   const nextIndex = useSessionStore((s) => s.nextIndex);
   const lastWrongIndex = useSessionStore((s) => s.lastWrongIndex);
   const setGridSize = useSessionStore((s) => s.setGridSize);
+  const setHintEnabled = useSessionStore((s) => s.setHintEnabled);
   const start = useSessionStore((s) => s.start);
   const stop = useSessionStore((s) => s.stop);
   const reset = useSessionStore((s) => s.reset);
@@ -39,7 +41,7 @@ export default function Home() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   const isRunning = status === "running";
-  const showHint = isRunning && hoveredIndex != null && hoveredIndex === targetIndex;
+  const showHint = isRunning && hintEnabled && hoveredIndex != null && hoveredIndex === targetIndex;
 
   const remainingSec = useMemo(() => {
     if (!isRunning || endAtMs == null) return durationSec;
@@ -152,6 +154,34 @@ export default function Home() {
                   <Flag className="h-4 w-4" />
                   结果
                 </button>
+              </div>
+
+              <div className="mt-4">
+                <div className="mb-2 text-sm font-medium">是否开启下一步提示</div>
+                <div className="inline-flex w-full rounded-xl bg-black/30 p-1">
+                  <button
+                    type="button"
+                    className={cn(
+                      "flex-1 rounded-lg px-3 py-2 text-sm transition-colors",
+                      hintEnabled ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/5",
+                      isRunning && "opacity-80"
+                    )}
+                    onClick={() => setHintEnabled(true)}
+                  >
+                    开启
+                  </button>
+                  <button
+                    type="button"
+                    className={cn(
+                      "flex-1 rounded-lg px-3 py-2 text-sm transition-colors",
+                      !hintEnabled ? "bg-white/10 text-white" : "text-zinc-300 hover:bg-white/5",
+                      isRunning && "opacity-80"
+                    )}
+                    onClick={() => setHintEnabled(false)}
+                  >
+                    关闭
+                  </button>
+                </div>
               </div>
             </div>
 
