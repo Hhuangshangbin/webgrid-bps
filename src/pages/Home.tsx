@@ -209,7 +209,10 @@ export default function Home() {
 
             <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
               <div className="text-sm text-zinc-300">剩余时间</div>
-              <div className="font-mono text-3xl font-semibold">{formatTime(remainingSec)}</div>
+              <div className="text-right">
+                <div className="font-mono text-3xl font-semibold">{formatTime(remainingSec)}</div>
+                <div className="mt-1 text-[10px] text-zinc-400/80">Powered by xb</div>
+              </div>
             </div>
 
           </div>
